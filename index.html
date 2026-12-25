@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>TOR PRIVACY LAB V6 — Fingerprint Analyzer</title>
+<style>
+:root{--bg:#08111f;--panel:#101d30;--line:#22334c;--cyan:#00e5ff;--green:#00f0a0;--amber:#ffca58;--red:#ff657a;--text:#e9f2ff;--muted:#8da3bf}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#142743 0,#08111f 55%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding:18px;max-width:850px;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 18px}h1{font-size:22px;letter-spacing:2px;margin:0;color:var(--cyan)}.sub{color:var(--muted);font-size:12px;margin-top:4px}.pill{border:1px solid #087e80;color:var(--green);border-radius:20px;padding:7px 11px;font-size:11px;white-space:nowrap}
+.card{background:linear-gradient(145deg,#111f33,#0c1727);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 12px 30px #0003}
+h2{font-size:15px;margin:0 0 14px;color:#cfe2fa;letter-spacing:.5px}.hero{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}.status{font-size:26px;font-weight:800;color:var(--green);margin:8px 0}.ring{width:92px;height:92px;border-radius:50%;border:8px solid var(--cyan);display:grid;place-items:center;font-weight:700}
+button{background:linear-gradient(100deg,var(--cyan),var(--green));border:0;color:#051522;padding:13px 16px;border-radius:12px;font-weight:800;font-size:14px;cursor:pointer;margin:5px 5px 5px 0}button.secondary{background:#1b2d46;color:var(--text);border:1px solid #35506f}button.warn{background:#382c1c;color:var(--amber);border:1px solid #735a2d}
+.progress{height:9px;background:#24364d;border-radius:20px;overflow:hidden;margin:14px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),#6b66ff,var(--green));transition:width .35s}
+.rows{display:grid;gap:0}.item{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid #1d2c40}.item:last-child{border-bottom:0}.name{font-weight:600}.detail{font-size:12px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}.tag{font-size:11px;color:var(--green);border:1px solid #17634e;border-radius:12px;padding:4px 8px;white-space:nowrap}.tag.warn{color:var(--amber);border-color:#735a2d}.tag.red{color:var(--red);border-color:#713546}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#07101c;border:1px solid var(--line);border-radius:12px;padding:12px;color:#a9d5e8;font-size:12px}
+.note{color:var(--muted);font-size:12px;line-height:1.55}.actions{display:flex;flex-wrap:wrap;gap:5px}.small{font-size:11px;color:var(--muted)}a{color:var(--cyan)}@media(max-width:450px){body{padding:12px}.card{padding:15px}.hero{grid-template-columns:1fr auto}h1{font-size:18px}.ring{width:78px;height:78px}}
+</style>
+</head>
+<body>
+<header><div><h1>◇ TOR PRIVACY LAB V6</h1><div class="sub">ADVANCED FINGERPRINT ANALYZER · LOCAL DIAGNOSTICS</div></div><span class="pill">V6 / SAFE MODE</span></header>
+
+<section class="card">
+ <div class="hero"><div><div class="small">AUDIT STATUS</div><div class="status" id="status">READY</div><div class="note" id="summary">Jalankan pemeriksaan untuk mengumpulkan indikator browser.</div></div><div class="ring" id="ring">0%</div></div>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+ <div class="small" id="progressText">0 / 9 checks</div>
+ <div class="actions" style="margin-top:14px"><button id="run">▶ MULAI AUDIT</button><button class="secondary" id="saveBase">SIMPAN BASELINE</button><button class="secondary" id="compare">BANDINGKAN</button></div>
+</section>
+
+<section class="card"><h2>CHECKLIST & HASIL</h2><div class="rows" id="checks">
+<div class="item"><div><div class="name">Browser / User-Agent</div><div class="detail">Menunggu audit…</div></div><span class="tag">PENDING</span></div>
+</div></section>
+
+<section class="card"><h2>FINGERPRINT SNAPSHOT</h2><div class="note">Hash ringkas untuk membandingkan atribut yang terdeteksi pada halaman ini. Bukan ID fingerprint universal dan bukan bukti anonimitas.</div><pre id="hashBox">Belum ada hasil.</pre></section>
+
+<section class="card"><h2>TOR CONNECTION CHECK</h2><div class="note">Pemeriksaan API dari halaman lokal dapat gagal karena CORS atau routing browser. Status Tor tidak dapat disimpulkan dari kegagalan fetch. Buka situs resmi secara langsung di browser yang sedang diuji.</div><p><a href="https://check.torproject.org/" target="_blank" rel="noopener">↗ Buka Tor Project Check</a></p><div id="torNote" class="small">Tor status: BELUM DIVERIFIKASI dari dashboard.</div></section>
+
+<section class="card"><h2>REPORT</h2><div class="actions"><button id="export">⬇ EXPORT JSON</button><button class="secondary" id="copy">COPY SUMMARY</button><button class="warn" id="clear">HAPUS BASELINE</button></div><pre id="report">Jalankan audit terlebih dahulu.</pre></section>
+
+<section class="card"><h2>CATATAN PRIVASI</h2><div class="note">Dashboard ini tidak mengubah atau memalsukan fingerprint browser. Audit hanya membaca beberapa API JavaScript yang tersedia. Tidak melakukan tes DNS leak atau WebRTC IP leak; keberadaan API WebRTC bukan bukti kebocoran. Baseline disimpan di localStorage perangkat/browser ini. Jika browser menghapus data situs, baseline ikut hilang. Untuk Tor Browser, fingerprint yang relatif seragam dapat lebih baik daripada mengacak banyak atribut.</div></section>
+
+<script>
+const $=id=>document.getElementById(id);
+let latest=null, baseline=null;
+try{baseline=JSON.parse(localStorage.getItem("tplab_v6_baseline")||"null")}catch(e){}
+const tests=[
+ ["Browser identity",()=>({ua:navigator.userAgent,platform:navigator.platform,vendor:navigator.vendor})],
+ ["Bahasa & timezone",()=>({language:navigator.language,languages:navigator.languages,timezone:Intl.DateTimeFormat().resolvedOptions().timeZone})],
+ ["Screen metrics",()=>({width:screen.width,height:screen.height,colorDepth:screen.colorDepth,pixelRatio:devicePixelRatio,availWidth:screen.availWidth,availHeight:screen.availHeight})],
+ ["Hardware hints",()=>({cores:navigator.hardwareConcurrency||null,memory:navigator.deviceMemory||null,touchPoints:navigator.maxTouchPoints||0})],
+ ["Canvas signal",()=>{let c=document.createElement("canvas"),x=c.getContext("2d");c.width=240;c.height=60;x.textBaseline="top";x.font="14px Arial";x.fillStyle="#27a7c8";x.fillRect(5,5,80,22);x.fillStyle="#f60";x.fillText("Privacy Lab v6 • test",7,30);return{available:!!x,checksum:hash(c.toDataURL())}} ],
+ ["WebGL signal",()=>{let c=document.createElement("canvas"),g=c.getContext("webgl")||c.getContext("experimental-webgl");if(!g)return{available:false};let ext=g.getExtension("WEBGL_debug_renderer_info");return{available:true,vendor:ext?g.getParameter(ext.UNMASKED_VENDOR_WEBGL):"masked/not exposed",renderer:ext?g.getParameter(ext.UNMASKED_RENDERER_WEBGL):"masked/not exposed",version:g.getParameter(g.VERSION)}}],
+ ["Privacy indicators",()=>({doNotTrack:navigator.doNotTrack||null,globalPrivacyControl:navigator.globalPrivacyControl??null,webdriver:navigator.webdriver??null})],
+ ["Storage availability",()=>({localStorage:typeof localStorage!=="undefined",indexedDB:typeof indexedDB!=="undefined",cookiesEnabled:navigator.cookieEnabled})],
+ ["WebRTC API presence",()=>({available:!!(window.RTCPeerConnection||window.webkitRTCPeerConnection),leakTestPerformed:false})]
+];
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return("00000000"+(h>>>0).toString(16)).slice(-8)}
+function stable(o){return JSON.stringify(o,Object.keys(o).sort())}
+function renderRows(results){$("checks").innerHTML="";for(let [name,val] of results){let status="OK",cls="";if(name==="WebRTC API presence"&&val.available){status="API ADA";cls="warn"}if(name==="WebGL signal"&&!val.available){status="TIDAK TERSEDIA";cls="warn"}let d=document.createElement("div");d.className="item";d.innerHTML=`<div><div class="name">${name}</div><div class="detail"></div></div><span class="tag ${cls}">${status}</span>`;d.querySelector(".detail").textContent=JSON.stringify(val);$("checks").appendChild(d)}}
+async function run(){let results=[];for(let i=0;i<tests.length;i++){try{results.push([tests[i][0],tests[i][1]()])}catch(e){results.push([tests[i][0],{error:String(e)}])}$("bar").style.width=((i+1)/tests.length*100)+"%";$("ring").textContent=Math.round((i+1)/tests.length*100)+"%";$("progressText").textContent=`${i+1} / ${tests.length} checks`;await new Promise(r=>setTimeout(r,90))}
+let obj=Object.fromEntries(results);let fp={browser:obj["Browser identity"],locale:obj["Bahasa & timezone"],screen:obj["Screen metrics"],hardware:obj["Hardware hints"],canvas:obj["Canvas signal"],webgl:obj["WebGL signal"]};latest={app:"TOR PRIVACY LAB V6",createdAt:new Date().toISOString(),warning:"Diagnostic only; not anonymity certification. DNS and WebRTC IP leak tests not performed.",results:obj,fingerprintHash:hash(JSON.stringify(fp)),fingerprintSnapshot:fp,sessionComparison:baseline?compareData(fp,baseline.snapshot):{state:"baseline_missing",note:"Simpan baseline lalu jalankan lagi pada sesi lain."}};
+renderRows(results);$("status").textContent="AUDIT COMPLETE";$("summary").textContent="Pemeriksaan lokal selesai. Ini bukan skor anonimitas."; $("hashBox").textContent="Fingerprint hash: "+latest.fingerprintHash+"\n\n"+JSON.stringify(fp,null,2);$("report").textContent=JSON.stringify(latest,null,2);$("torNote").textContent="Tor status: belum diverifikasi dashboard. Gunakan tautan Tor Project Check."; }
+function compareData(a,b){let changed=[];for(let k of Object.keys(a)){if(JSON.stringify(a[k])!==JSON.stringify(b[k]))changed.push(k)}return{state:changed.length?"changed":"same",changedFields:changed,note:changed.length?"Ada atribut yang berubah. Ini tidak otomatis berarti privasi meningkat.":"Atribut yang diuji cocok dengan baseline."}}
+$("run").onclick=run;
+$("saveBase").onclick=()=>{if(!latest){alert("Jalankan audit dulu.");return}baseline={savedAt:new Date().toISOString(),snapshot:latest.fingerprintSnapshot,hash:latest.fingerprintHash};localStorage.setItem("tplab_v6_baseline",JSON.stringify(baseline));alert("Baseline tersimpan di browser ini.");};
+$("compare").onclick=()=>{if(!latest){alert("Jalankan audit dulu.");return}if(!baseline){alert("Baseline belum ada. Jalankan audit lalu tekan SIMPAN BASELINE.");return}latest.sessionComparison=compareData(latest.fingerprintSnapshot,baseline.snapshot);$("report").textContent=JSON.stringify(latest,null,2);alert(latest.sessionComparison.note)};
+$("export").onclick=()=>{if(!latest){alert("Jalankan audit dulu.");return}let b=new Blob([JSON.stringify(latest,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="tor-privacy-lab-v6-report.json";a.click();URL.revokeObjectURL(a.href)};
+$("copy").onclick=async()=>{if(!latest){alert("Jalankan audit dulu.");return}try{await navigator.clipboard.writeText(JSON.stringify(latest,null,2));alert("Report disalin.")}catch(e){alert("Clipboard tidak tersedia. Gunakan Export JSON.")}};
+$("clear").onclick=()=>{localStorage.removeItem("tplab_v6_baseline");baseline=null;alert("Baseline dihapus.")};
+</script>
+</body></html>
