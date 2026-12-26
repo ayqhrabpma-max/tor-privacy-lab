@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07101a">
+<title>TOR MASK LAB V3 — Real Audit</title>
+<style>
+:root{--bg:#070b12;--panel:#101a28;--panel2:#0b1420;--line:#26384d;--cyan:#53e8ff;--pink:#ff4bd8;--green:#59f2ac;--amber:#ffd166;--red:#ff637d;--text:#eaf4ff;--muted:#92a8bf}
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:radial-gradient(ellipse at 12% 0,#142b42 0,transparent 36%),radial-gradient(ellipse at 95% 12%,#291337 0,transparent 30%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1050px;margin:auto}
+header{display:flex;align-items:center;gap:14px;margin:5px 0 20px}
+.logo{font-size:38px;color:var(--cyan);text-shadow:0 0 22px #53e8ff70}
+.eyebrow{font-size:11px;letter-spacing:2px;color:var(--cyan);font-weight:800}
+h1{font-size:clamp(24px,5vw,38px);line-height:1.1;margin:3px 0}
+h2{font-size:19px;margin:0 0 12px}
+h3{font-size:15px;margin:0 0 8px}
+p{margin:8px 0}
+.sub,.muted,small{color:var(--muted)}
+.panel{margin:15px 0;padding:18px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#111d2ddd,#0b1422f2);box-shadow:0 14px 40px #0005}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:13px 0}
+button,.linkbtn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:0;border-radius:10px;padding:11px 15px;background:linear-gradient(100deg,var(--cyan),#9caaff);color:#07111b;font-weight:850;font-size:13px;cursor:pointer}
+button.secondary,.linkbtn.secondary{background:#1a2a3e;color:var(--text);border:1px solid #354a62}
+button.danger{background:#351b2a;color:#ffdce3;border:1px solid #74364c}
+button:disabled{opacity:.5;cursor:not-allowed}
+.pill{display:inline-block;border:1px solid #38516a;border-radius:20px;padding:3px 9px;font-size:10px;letter-spacing:1px;color:var(--cyan);font-weight:800}
+.warning{border-left:3px solid var(--amber);background:#2c2516;padding:12px;border-radius:7px;color:#f6e5ba}
+.dangerbox{border-left:3px solid var(--pink);background:#291625;padding:12px;border-radius:7px;color:#f2d9ed}
+.consent{display:flex;align-items:flex-start;gap:10px;margin:13px 0;padding:12px;background:#0a1420;border:1px solid var(--line);border-radius:10px}
+.consent input{width:18px;height:18px;accent-color:var(--cyan);flex:0 0 auto;margin-top:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.tile{min-width:0;padding:12px;border:1px solid var(--line);border-radius:11px;background:#08121e}
+.tile b{display:block;color:var(--cyan);font-size:11px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px}
+.tile span{display:block;overflow-wrap:anywhere}
+.hash{font:12px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--green);overflow-wrap:anywhere}
+.bar{height:8px;border-radius:20px;background:#26384d;overflow:hidden;margin:12px 0}
+.bar i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--cyan),var(--pink));transition:width .3s}
+.badge{display:inline-block;border-radius:7px;padding:3px 8px;font-size:11px;font-weight:800}
+.ok{background:#103528;color:var(--green)}.warn{background:#382e16;color:var(--amber)}.bad{background:#3c1c29;color:#ff9aaa}.neutral{background:#1a2b3e;color:#bfd0e4}
+.section{margin-top:18px}
+.statusline{padding:10px 12px;border-radius:9px;background:#091421;border:1px solid var(--line);color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{border-bottom:1px solid var(--line);padding:9px 7px;text-align:left;vertical-align:top}
+th{color:var(--cyan);font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+.filelabel{display:inline-flex;padding:10px 13px;border:1px solid var(--line);border-radius:9px;background:#1a2a3e;color:var(--text);cursor:pointer;font-weight:700;font-size:13px}
+input[type=file]{display:none}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 0}
+@media(max-width:560px){body{padding:13px}.panel{padding:14px}.actions>*{flex:1 1 100%}.linkbtn{width:100%}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="logo">◈</div>
+  <div><div class="eyebrow">REAL BROWSER & NETWORK TESTS</div><h1>TOR MASK LAB V3</h1><div class="sub">GitHub Pages Edition · client-side audit · no fake sample results</div></div>
+</header>
+
+<section class="panel">
+  <div class="row"><span class="pill">V3.0 • REAL AUDIT</span><span class="badge neutral">Tidak mengubah Tor Browser</span></div>
+  <h2 style="margin-top:12px">Sebelum memulai</h2>
+  <p class="sub">Audit fingerprint membaca nilai yang benar-benar diekspos browser ke halaman ini. Pemeriksaan koneksi mengirim permintaan ke layanan pihak ketiga agar alamat publik yang terlihat dapat diperiksa.</p>
+  <div class="warning"><b>Penting untuk privasi:</b> tombol IP akan menghubungi ipify; tombol WebRTC akan menghubungi server STUN eksternal dan dapat mengungkap alamat IP jaringan ke server tersebut. Jalankan hanya saat kamu memahami risikonya. Tidak ada scan jaringan otomatis saat halaman dibuka.</div>
+  <label class="consent"><input type="checkbox" id="netConsent"><span><b>Saya setuju menjalankan pemeriksaan IP.</b><br><small>Permintaan dikirim dari browser ini ke ipify. Jika Tor tidak aktif, layanan itu dapat melihat IP koneksi aslimu.</small></span></label>
+  <div class="actions">
+    <button id="fingerprintBtn">① SCAN FINGERPRINT</button>
+    <button id="ipBtn" class="secondary">② CHECK PUBLIC IP</button>
+    <a class="linkbtn secondary" href="https://check.torproject.org/" target="_blank" rel="noopener noreferrer">③ OPEN TOR CHECK ↗</a>
+  </div>
+  <div class="bar"><i id="progress"></i></div>
+  <div class="statusline" id="status" role="status">Siap. Jalankan scan fingerprint terlebih dahulu.</div>
+</section>
+
+<section class="panel">
+  <div class="row"><h2>01 / Browser fingerprint</h2><span id="fpBadge" class="badge neutral">Belum dipindai</span></div>
+  <p class="sub">Nilai berikut dibaca langsung dari API browser. Sebagian dapat disederhanakan atau dilindungi oleh Tor Browser.</p>
+  <div id="fingerprint" class="grid"><div class="tile"><b>Status</b><span>Belum ada hasil.</span></div></div>
+  <p class="section">Snapshot SHA-256: <span class="hash" id="fpHash">—</span></p>
+  <div class="section">
+    <div class="row"><h3>Perbandingan sesi</h3><label class="filelabel" for="baselineFile">Import snapshot sebelumnya (.json)</label><input id="baselineFile" type="file" accept=".json,application/json"></div>
+    <p class="sub" id="diffStatus">Scan awal akan menjadi snapshot saat ini. Unduh JSON, lalu impor di kunjungan berikutnya untuk membandingkan.</p>
+    <div id="diff" class="grid"></div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="row"><h2>02 / Public IP observation</h2><span id="ipBadge" class="badge neutral">Belum diuji</span></div>
+  <p class="sub">Dibaca melalui dua endpoint ipify: IPv4-only dan dual-stack. Ini menunjukkan IP yang dilihat layanan tersebut, bukan membuktikan anonimitas dengan sendirinya.</p>
+  <div class="grid" id="ipResults">
+    <div class="tile"><b>IPv4 endpoint</b><span>Belum diuji.</span></div>
+    <div class="tile"><b>Dual-stack endpoint</b><span>Belum diuji.</span></div>
+  </div>
+  <p class="sub" id="ipNote">Belum ada permintaan jaringan.</p>
+</section>
+
+<section class="panel">
+  <div class="row"><h2>03 / WebRTC exposure</h2><span id="rtcBadge" class="badge neutral">Belum diuji</span></div>
+  <div class="dangerbox"><b>Probe ini aktif dan bukan sekadar deteksi API.</b> Setelah kamu menekan tombol, halaman meminta browser mengumpulkan ICE candidates melalui server STUN publik. Server STUN dapat melihat alamat sumber koneksi. Tor Browser biasanya membatasi WebRTC; jika API tidak tersedia, hasilnya bukan bukti mutlak bahwa seluruh kebocoran mustahil.</div>
+  <div class="actions"><button id="rtcBtn" class="danger">RUN WEBRTC STUN PROBE</button><a class="linkbtn secondary" href="https://browserleaks.com/webrtc" target="_blank" rel="noopener noreferrer">OPEN WEBRTC TEST ↗</a></div>
+  <div class="grid" id="rtcResults"><div class="tile"><b>Result</b><span>Belum diuji.</span></div></div>
+</section>
+
+<section class="panel">
+  <div class="row"><h2>04 / DNS resolver check</h2><span class="badge warn">Tes eksternal diperlukan</span></div>
+  <p class="sub">Halaman GitHub Pages tidak memiliki API browser yang dapat membaca resolver DNS yang digunakan sistem. Tes DNS yang benar memakai hostname acak dan authoritative server milik penyedia tes untuk mengidentifikasi resolver yang melakukan query.</p>
+  <div class="actions">
+    <a class="linkbtn" href="https://www.dnsleaktest.com/" target="_blank" rel="noopener noreferrer">OPEN DNS LEAK TEST ↗</a>
+    <a class="linkbtn secondary" href="https://ipleak.net/" target="_blank" rel="noopener noreferrer">OPEN IPLEAK ↗</a>
+  </div>
+  <p class="sub">Pilih Extended Test di DNSLeakTest, tunggu hasil resolver muncul, lalu simpan screenshot atau catat hasilnya. Jangan menyimpulkan DNS aman hanya karena halaman ini tidak menampilkan resolver.</p>
+</section>
+
+<section class="panel">
+  <div class="row"><h2>05 / Export report</h2><span class="badge neutral">Default redacts IP</span></div>
+  <p class="sub">Ekspor hanya data yang telah dikumpulkan. IP dan kandidat ICE akan disamarkan secara default agar tidak tanpa sengaja ikut tersebar saat kamu membagikan laporan.</p>
+  <div class="actions"><button id="exportBtn" class="secondary">DOWNLOAD JSON REPORT</button><button id="clearBtn" class="secondary">CLEAR RESULTS</button></div>
+  <small id="exportStatus">Tidak ada data yang dikirim ke server GitHub oleh script ini. Permintaan IP/STUN dan tes DNS eksternal tetap diketahui oleh penyedia layanan tes masing-masing.</small>
+</section>
+<footer>TOR MASK LAB V3 · Static GitHub Pages tool · no analytics · no server-side storage</footer>
+</main>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let fingerprintData = null;
+let fingerprintHash = null;
+let baselineData = null;
+let networkData = {ip:null,webrtc:null,dns:{status:"not-tested",note:"Use external DNS leak test"}};
+
+function safe(fn, fallback="not exposed") { try { const v=fn(); return v===undefined||v===null?fallback:v; } catch(e) { return fallback+" ("+e.name+")"; } }
+function escapeHtml(v) { return String(v).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function renderTiles(target, obj) {
+  $(target).innerHTML = Object.entries(obj).map(([k,v])=>`<div class="tile"><b>${escapeHtml(k)}</b><span>${escapeHtml(typeof v==="object"&&v!==null?JSON.stringify(v):v)}</span></div>`).join("");
+}
+function setStatus(message, pct=null) { $("status").textContent=message; if(pct!==null)$("progress").style.width=pct+"%"; }
+function bytesToHex(buf) { return Array.from(new Uint8Array(buf),b=>b.toString(16).padStart(2,"0")).join(""); }
+async function sha256(value) {
+  if(!crypto.subtle) throw new Error("Web Crypto tidak tersedia; buka melalui HTTPS GitHub Pages.");
+  return bytesToHex(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(value)));
+}
+function canvasValue() {
+  return safe(()=>{
+    const c=document.createElement("canvas"); c.width=260;c.height=70;
+    const x=c.getContext("2d"); if(!x)return "2D context unavailable";
+    x.textBaseline="top";x.font="15px Arial";x.fillStyle="#f60";x.fillRect(10,8,110,32);
+    x.fillStyle="#069";x.fillText("Tor Mask Lab • 123",14,14);x.globalCompositeOperation="multiply";
+    x.fillStyle="#0f0";x.beginPath();x.arc(108,35,19,0,Math.PI*2);x.fill();
+    return c.toDataURL("image/png");
+  });
+}
+function webglValue() {
+  return safe(()=>{
+    const c=document.createElement("canvas");
+    const gl=c.getContext("webgl")||c.getContext("experimental-webgl");
+    if(!gl)return "WebGL unavailable";
+    const ext=gl.getExtension("WEBGL_debug_renderer_info");
+    return {vendor:ext?gl.getParameter(ext.UNMASKED_VENDOR_WEBGL):"masked/not exposed",
+      renderer:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):"masked/not exposed",
+      version:gl.getParameter(gl.VERSION)};
+  });
+}
+async function scanFingerprint() {
+  setStatus("Membaca atribut browser…",15);
+  const c=canvasValue();
+  const d={
+    userAgent:safe(()=>navigator.userAgent),
+    platform:safe(()=>navigator.platform),
+    language:safe(()=>navigator.language),
+    languages:safe(()=>Array.from(navigator.languages||[])),
+    timezone:safe(()=>Intl.DateTimeFormat().resolvedOptions().timeZone),
+    screen:safe(()=>`${screen.width}x${screen.height} / ${screen.colorDepth}-bit`),
+    viewport:safe(()=>`${innerWidth}x${innerHeight}`),
+    devicePixelRatio:safe(()=>devicePixelRatio),
+    hardwareConcurrency:safe(()=>navigator.hardwareConcurrency),
+    deviceMemory:safe(()=>navigator.deviceMemory),
+    maxTouchPoints:safe(()=>navigator.maxTouchPoints),
+    doNotTrack:safe(()=>navigator.doNotTrack),
+    globalPrivacyControl:safe(()=>navigator.globalPrivacyControl),
+    webdriver:safe(()=>navigator.webdriver),
+    cookieEnabled:safe(()=>navigator.cookieEnabled),
+    pdfViewerEnabled:safe(()=>navigator.pdfViewerEnabled),
+    webRTCAPI:!!(window.RTCPeerConnection||window.webkitRTCPeerConnection),
+    canvasSHA256:await sha256(c),
+    webgl:webglValue(),
+    secureContext:isSecureContext,
+    sampledAt:new Date().toISOString()
+  };
+  fingerprintData=d;
+  fingerprintHash=await sha256(JSON.stringify(d));
+  renderTiles("fingerprint",d);
+  $("fpHash").textContent=fingerprintHash;
+  $("fpBadge").className="badge ok";$("fpBadge").textContent="Scan berhasil";
+  compareBaseline();
+  setStatus("Fingerprint berhasil dibaca dari browser ini. Tidak ada data fingerprint yang diunggah.",100);
+}
+function compareBaseline() {
+  if(!fingerprintData)return;
+  if(!baselineData) {
+    $("diffStatus").textContent="Belum ada baseline impor. Unduh report, lalu impor JSON itu pada sesi berikutnya.";
+    $("diff").innerHTML='<div class="tile"><b>Baseline</b><span>Belum diimpor.</span></div>';return;
+  }
+  const keys=[...new Set([...Object.keys(fingerprintData),...Object.keys(baselineData)])];
+  const changed=keys.filter(k=>JSON.stringify(fingerprintData[k])!==JSON.stringify(baselineData[k]));
+  $("diffStatus").textContent=`${changed.length} dari ${keys.length} field berbeda dibanding baseline yang diimpor.`;
+  $("diff").innerHTML=changed.length?changed.map(k=>`<div class="tile"><b>${escapeHtml(k)}</b><span>Baseline: ${escapeHtml(JSON.stringify(baselineData[k]??"—"))}<br>Sekarang: ${escapeHtml(JSON.stringify(fingerprintData[k]??"—"))}</span></div>`).join(""):'<div class="tile"><b>Hasil</b><span>Tidak ada perubahan pada field yang dibandingkan.</span></div>';
+}
+$("baselineFile").addEventListener("change",async e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  try {
+    const parsed=JSON.parse(await f.text());
+    baselineData=parsed.fingerprint||parsed.browserFingerprint||parsed.data?.fingerprint||parsed.data;
+    if(!baselineData||typeof baselineData!=="object")throw new Error("Format snapshot tidak dikenali.");
+    $("diffStatus").textContent="Baseline berhasil diimpor dari file lokal.";
+    compareBaseline();
+  } catch(err) { $("diffStatus").textContent="Gagal impor: "+err.message; }
+  e.target.value="";
+});
+
+async function fetchWithTimeout(url,ms=12000) {
+  const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),ms);
+  try {
+    const r=await fetch(url,{method:"GET",mode:"cors",cache:"no-store",credentials:"omit",signal:ctrl.signal});
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    return await r.json();
+  } finally { clearTimeout(timer); }
+}
+function maskIP(ip) {
+  if(!ip||typeof ip!=="string")return "unavailable";
+  if(ip.includes(".")){const a=ip.split(".");return a.length===4?`${a[0]}.${a[1]}.${a[2]}.xxx`:"redacted";}
+  if(ip.includes(":")){const a=ip.split(":");return a.slice(0,3).join(":")+":…";}
+  return "redacted";
+}
+$("ipBtn").addEventListener("click",async()=>{
+  if(!$("netConsent").checked){alert("Centang persetujuan pemeriksaan IP terlebih dahulu.");return;}
+  $("ipBtn").disabled=true;$("ipBadge").className="badge warn";$("ipBadge").textContent="Memeriksa…";
+  $("ipNote").textContent="Menghubungi ipify IPv4 dan dual-stack endpoint…";
+  const urls=[
+    ["IPv4 endpoint","https://api.ipify.org?format=json"],
+    ["Dual-stack endpoint","https://api64.ipify.org?format=json"]
+  ];
+  const results=await Promise.all(urls.map(async([label,url])=>{
+    try {const j=await fetchWithTimeout(url);if(!j.ip)throw new Error("No IP field");return {label,ok:true,ip:j.ip};}
+    catch(e){return {label,ok:false,error:e.name==="AbortError"?"Timeout":e.message};}
+  }));
+  const obj={};results.forEach(r=>obj[r.label]=r.ok?maskIP(r.ip):"Failed: "+r.error);
+  renderTiles("ipResults",obj);
+  const ips=results.filter(r=>r.ok).map(r=>r.ip);
+  networkData.ip={results,checkedAt:new Date().toISOString()};
+  if(ips.length){$("ipBadge").className="badge ok";$("ipBadge").textContent="Data diterima";$("ipNote").textContent=`${ips.length}/2 endpoint berhasil. Tampilan IP disamarkan. Cocokkan hasil dengan Tor Check resmi; halaman ini tidak mengklasifikasikan IP sebagai ISP/Tor secara otomatis.`;}
+  else{$("ipBadge").className="badge bad";$("ipBadge").textContent="Gagal";$("ipNote").textContent="Tidak ada endpoint yang berhasil. Coba lagi atau gunakan halaman Tor Check secara manual.";}
+  $("ipBtn").disabled=false;
+});
+
+function isPrivateAddress(ip) {
+  if(!ip)return true;
+  const s=ip.toLowerCase();
+  if(s.endsWith(".local")||s==="0.0.0.0"||s==="::"||s==="::1")return true;
+  if(s.includes(".")){
+    const a=s.split(".").map(Number);if(a.length!==4||a.some(x=>!Number.isInteger(x)||x<0||x>255))return true;
+    return a[0]===10||a[0]===127||a[0]===0||a[0]>=224||
+      (a[0]===169&&a[1]===254)||(a[0]===172&&a[1]>=16&&a[1]<=31)||
+      (a[0]===192&&a[1]===168)||(a[0]===100&&a[1]>=64&&a[1]<=127);
+  }
+  if(s.includes(":"))return s.startsWith("fc")||s.startsWith("fd")||s.startsWith("fe80")||s.startsWith("::ffff:192.168.")||s.startsWith("::ffff:10.");
+  return true;
+}
+function parseCandidate(c) {
+  const text=c.candidate||"";
+  const parts=text.trim().split(/\s+/);
+  const typIndex=parts.indexOf("typ");
+  const address=c.address||(parts.length>4?parts[4]:"");
+  const type=c.type||(typIndex>=0?parts[typIndex+1]:"unknown");
+  return {type,address,protocol:c.protocol||"unknown",isPrivate:isPrivateAddress(address)};
+}
+$("rtcBtn").addEventListener("click",async()=>{
+  if(!confirm("PERINGATAN: probe akan menghubungi STUN publik dan server tersebut dapat melihat IP sumber koneksi. Ini dapat menguji kebocoran, tetapi juga dapat mengungkap IP asli bila browser mengizinkannya. Lanjutkan?"))return;
+  const PC=window.RTCPeerConnection||window.webkitRTCPeerConnection;
+  if(!PC){$("rtcBadge").className="badge ok";$("rtcBadge").textContent="API tidak tersedia";renderTiles("rtcResults",{"Result":"RTCPeerConnection tidak diekspos oleh browser ini.","Interpretasi":"Tidak ada kandidat ICE yang dapat dikumpulkan; ini bukan bukti mutlak semua jalur jaringan aman."});networkData.webrtc={status:"api-unavailable"};return;}
+  $("rtcBtn").disabled=true;$("rtcBadge").className="badge warn";$("rtcBadge").textContent="Probe aktif…";
+  try {
+    const pc=new PC({iceServers:[{urls:"stun:stun.l.google.com:19302"}]});
+    const found=[];const seen=new Set();
+    pc.onicecandidate=e=>{
+      if(e.candidate){
+        const item=parseCandidate(e.candidate);
+        const key=[item.type,item.address,item.protocol].join("|");
+        if(!seen.has(key)){seen.add(key);found.push(item);}
+      }
+    };
+    pc.createDataChannel("privacy-audit");
+    await pc.setLocalDescription(await pc.createOffer());
+    await new Promise(resolve=>{
+      const timer=setTimeout(resolve,10000);
+      pc.addEventListener("icegatheringstatechange",()=>{
+        if(pc.iceGatheringState==="complete"){clearTimeout(timer);resolve();}
+      });
+    });
+    pc.close();
+    const publicCandidates=found.filter(x=>x.address&&!x.isPrivate&&x.type!=="relay");
+    const relay=found.filter(x=>x.type==="relay").length;
+    const locals=found.filter(x=>x.isPrivate).length;
+    const status=publicCandidates.length?"public-candidate-found":found.length?"no-public-candidate":"no-candidates";
+    const display={
+      "ICE candidates collected":found.length,
+      "Public/non-private candidates":publicCandidates.length,
+      "Private or mDNS candidates":locals,
+      "Relay candidates":relay,
+      "Candidate types":found.map(x=>x.type).join(", ")||"none",
+      "Finding":publicCandidates.length?"Kandidat non-private ditemukan. Periksa alamat dan bandingkan dengan IP HTTP/Tor exit.":found.length?"Tidak ada kandidat publik yang terdeteksi pada probe ini.":"Tidak ada kandidat; STUN/UDP mungkin diblokir atau pengumpulan gagal."
+    };
+    renderTiles("rtcResults",display);
+    $("rtcBadge").className=publicCandidates.length?"badge bad":found.length?"badge ok":"badge warn";
+    $("rtcBadge").textContent=publicCandidates.length?"Kandidat publik ditemukan":found.length?"Tidak terdeteksi pada probe":"Tidak konklusif";
+    networkData.webrtc={status,checkedAt:new Date().toISOString(),candidates:found};
+  } catch(e) {
+    $("rtcBadge").className="badge warn";$("rtcBadge").textContent="Tidak konklusif";
+    renderTiles("rtcResults",{"Error":e.name+": "+e.message,"Interpretation":"Probe gagal atau diblokir browser/jaringan. Ini bukan bukti kebocoran maupun bukti aman."});
+    networkData.webrtc={status:"error",error:e.name+": "+e.message};
+  } finally {$("rtcBtn").disabled=false;}
+});
+
+function redactCandidateText(text) {
+  return String(text).replace(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g,"[IPv4 redacted]").replace(/\b[0-9a-fA-F:]{3,}\b/g,m=>m.includes(":")?"[IPv6 redacted]":m);
+}
+function exportReport() {
+  const payload={
+    tool:"TOR MASK LAB V3",
+    generatedAt:new Date().toISOString(),
+    note:"Actual browser-side observations. IP/candidate addresses are redacted in this export by default. DNS resolver and official Tor status require separate external verification.",
+    fingerprint:fingerprintData,
+    fingerprintSHA256:fingerprintHash,
+    network:{
+      ip:networkData.ip?{
+        checkedAt:networkData.ip.checkedAt,
+        results:networkData.ip.results.map(r=>r.ok?{label:r.label,ok:true,ip:maskIP(r.ip)}:{label:r.label,ok:false,error:r.error})
+      }:null,
+      webrtc:networkData.webrtc?{
+        status:networkData.webrtc.status,
+        checkedAt:networkData.webrtc.checkedAt,
+        candidates:networkData.webrtc.candidates?.map(c=>({type:c.type,address:c.address?maskIP(c.address):"redacted",protocol:c.protocol,isPrivate:c.isPrivate})),
+        error:networkData.webrtc.error
+      }:null,
+      dns:networkData.dns
+    }
+  };
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="tor-mask-lab-v3-report.json";a.click();URL.revokeObjectURL(a.href);
+}
+$("exportBtn").addEventListener("click",()=>{
+  if(!fingerprintData&&!networkData.ip&&!networkData.webrtc){alert("Belum ada audit yang dapat diekspor.");return;}
+  exportReport();$("exportStatus").textContent="Laporan JSON dibuat. Nilai IP dan kandidat ICE disamarkan secara default.";
+});
+$("clearBtn").addEventListener("click",()=>{
+  if(!confirm("Hapus semua hasil dari halaman ini?"))return;
+  fingerprintData=null;fingerprintHash=null;baselineData=null;networkData={ip:null,webrtc:null,dns:{status:"not-tested"}};
+  $("fingerprint").innerHTML='<div class="tile"><b>Status</b><span>Belum ada hasil.</span></div>';
+  $("fingerprint").innerHTML='<div class="tile"><b>Status</b><span>Belum ada hasil.</span></div>';
+  $("fpHash").textContent="—";$("fpBadge").className="badge neutral";$("fpBadge").textContent="Belum dipindai";
+  $("diffStatus").textContent="Snapshot dan baseline dibersihkan."; $("diff").innerHTML="";
+  $("ipResults").innerHTML='<div class="tile"><b>IPv4 endpoint</b><span>Belum diuji.</span></div><div class="tile"><b>Dual-stack endpoint</b><span>Belum diuji.</span></div>';
+  $("ipBadge").className="badge neutral";$("ipBadge").textContent="Belum diuji";$("ipNote").textContent="Belum ada permintaan jaringan.";
+  $("rtcResults").innerHTML='<div class="tile"><b>Result</b><span>Belum diuji.</span></div>';$("rtcBadge").className="badge neutral";$("rtcBadge").textContent="Belum diuji";
+  $("netConsent").checked=false;setStatus("Semua hasil telah dibersihkan.",0);
+});
+$("fingerprintBtn").addEventListener("click",async()=>{
+  $("fingerprintBtn").disabled=true;
+  try{await scanFingerprint()}catch(e){setStatus("Scan gagal: "+e.message);$("fpBadge").className="badge bad";$("fpBadge").textContent="Gagal"}
+  finally{$("fingerprintBtn").disabled=false;}
+});
+</script>
+</body></html>
